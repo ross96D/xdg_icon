@@ -1,0 +1,22 @@
+name: xdg_icons
+description: XDG theme icons for Flutter.
+homepage: https://github.com/canonical/ubuntu-flutter-plugins
+repository: https://github.com/canonical/ubuntu-flutter-plugins/tree/main/packages/xdg_icons
+issue_tracker: https://github.com/canonical/ubuntu-flutter-plugins/issues
+version: 0.1.2
+
+environment:
+  sdk: ">=3.13.0 <4.0.0"
+  flutter: ">=3.47.0"
+
+platforms:
+  linux:
+
+dependencies:
+  collection: ^1.18.0
+  flutter:
+    sdk: flutter
+  jovial_svg: ^1.1.25
+  mocktail: ^1.0.0
+  path: ^1.9.0
+  plugin_platform_interface: ^2.1.2
