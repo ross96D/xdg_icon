@@ -29,6 +29,8 @@ abstract final class XdgIconsLookup {
     String? theme,
     int? scale,
   }) async {
+    if (!Platform.isLinux) throw Exception("lookup only works in linux platforms");
+
     theme ??= defaultTheme;
     final iconScale = scale ?? 1;
     final cache = _IconThemeCache.instance;
