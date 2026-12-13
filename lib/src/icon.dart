@@ -20,6 +20,7 @@ class XdgIcon extends StatefulWidget {
     this.scale,
     this.theme,
     this.iconNotFoundBuilder,
+    this.errorBuilder,
     super.key,
   });
 
@@ -28,6 +29,9 @@ class XdgIcon extends StatefulWidget {
   final int? scale;
   final String? theme;
   final IconNotFoundBuilder? iconNotFoundBuilder;
+
+  /// Builder used when the resolved icon file exists but cannot be decoded.
+  final ImageErrorWidgetBuilder? errorBuilder;
 
   @override
   State<XdgIcon> createState() => XdgIconState();
@@ -135,6 +139,7 @@ class XdgIconState extends State<XdgIcon> {
         file,
         width: size.toDouble(),
         height: size.toDouble(),
+        errorBuilder: widget.errorBuilder,
       );
     } else if (_icon?.data != null) {
       if (_icon!.isScalable) {
@@ -154,6 +159,7 @@ class XdgIconState extends State<XdgIcon> {
         Uint8List.fromList(_icon!.data!),
         width: size.toDouble(),
         height: size.toDouble(),
+        errorBuilder: widget.errorBuilder,
       );
     } else if (_iconNotFound && widget.iconNotFoundBuilder != null) {
       return widget.iconNotFoundBuilder!();
